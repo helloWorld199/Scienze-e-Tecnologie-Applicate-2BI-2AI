@@ -3,6 +3,7 @@
 #include <iostream>
 #include <vector>
 #include <windows.h>
+#define INFO_HEIGHT 1
 
 class Matrix
 {
@@ -28,7 +29,7 @@ public:
         origin.X = info.srWindow.Left;
         origin.Y = info.srWindow.Top;
 
-        buffer.resize(width * height);
+        buffer.resize(width * (height + INFO_HEIGHT));
 
         clear();
     }
@@ -96,7 +97,7 @@ public:
     {
         COORD size = {
             static_cast<SHORT>(width),
-            static_cast<SHORT>(height)
+            static_cast<SHORT>(height + INFO_HEIGHT)
         };
 
         COORD position = { 0, 0 };
@@ -105,7 +106,7 @@ public:
             origin.X,
             origin.Y,
             static_cast<SHORT>(origin.X + width - 1),
-            static_cast<SHORT>(origin.Y + height - 1)
+            static_cast<SHORT>(origin.Y + height + INFO_HEIGHT - 1)
         };
 
         WriteConsoleOutputA(
@@ -115,6 +116,56 @@ public:
             position,
             &rect
         );
+    }
+
+    void set_time(std::chrono::duration<double> time)
+    {
+        auto total_seconds = static_cast<long long>(time.count());
+
+        int hours = static_cast<int>(total_seconds / 3600);
+        int minutes = static_cast<int>((total_seconds % 3600) / 60);
+        int seconds = static_cast<int>(total_seconds % 60);
+
+        int milliseconds = static_cast<int>(
+            (time.count() - total_seconds) * 1000
+            );
+
+        char time_str[64];
+        sprintf_s(time_str, "Tempo trascorso: %02d:%02d:%02d : %03d",
+            hours, minutes, seconds, milliseconds);
+
+        std::string text = time_str;
+
+        int y = height;
+
+        for (int x = 0; x < width; x++)
+        {
+            CHAR_INFO& pixel = at(x, y);
+
+            pixel.Char.AsciiChar = (x < text.size()) ? text[x] : ' ';
+            pixel.Attributes = FOREGROUND_GREEN;
+        }
+
+        COORD size = { static_cast<SHORT>(width), 1 };
+        COORD position = { 0, 0 };
+
+        SMALL_RECT rect = {
+            origin.X,
+            static_cast<SHORT>(origin.Y + y),
+            static_cast<SHORT>(origin.X + width - 1),
+            static_cast<SHORT>(origin.Y + y)
+        };
+
+        BOOL success = WriteConsoleOutputA(
+            console,
+            buffer.data() + y * width,
+            size,
+            position,
+            &rect
+        );
+
+        if (!success)
+            OutputDebugStringA("WriteConsoleOutputA failed!\n");
     }
 
     int getWidth() const { return width; }
