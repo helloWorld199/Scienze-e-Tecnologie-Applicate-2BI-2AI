@@ -42,7 +42,7 @@ public:
 
     // Change a character and immediately display it
     void set(int x, int y, char c,
-        WORD color = FOREGROUND_GREEN)
+        WORD color = FOREGROUND_RED)
     {
         if (!valid(x, y))
             return;
@@ -50,7 +50,17 @@ public:
         CHAR_INFO& pixel = at(x, y);
 
         pixel.Char.AsciiChar = c;
-        pixel.Attributes = color;
+
+        float dice = (rand() % 1001) / 1000.0;
+        if (dice < 0.33)
+            pixel.Attributes = FOREGROUND_RED;
+        else if(dice < 0.66)
+            pixel.Attributes = FOREGROUND_GREEN;
+        else
+            pixel.Attributes = FOREGROUND_BLUE;
+
+
+               
 
         COORD size = { 1, 1 };
         COORD position = { 0, 0 };
@@ -61,6 +71,9 @@ public:
             static_cast<SHORT>(origin.X + x),
             static_cast<SHORT>(origin.Y + y)
         };
+
+        
+
 
         WriteConsoleOutputA(
             console,

@@ -3,5 +3,5 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
-  <Project Path="cmdRain.vcxproj" />
+  <Project Path="cmdRain.vcxproj" Id="e3650f2a-b6e9-464c-a30a-020b6281dfb6" />
 </Solution>

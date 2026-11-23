@@ -6,8 +6,8 @@
 #define DEBUG(x) OutputDebugStringA((std::string(x) + "\n").c_str())
 #include "Matrix.h"
 
-#define HEIGHT 12
-#define WIDTH 100
+#define HEIGHT 50
+#define WIDTH 120
 
 int main()
 {
@@ -23,8 +23,12 @@ int main()
         int w = rand() % (WIDTH);
         if (n_iter % 2 == 0) {
             m.set(w, h, ' ');
+            m.set(w, h+1, ' ');
+            m.set(w, h-1, ' ');
+            m.set(w+1, h, ' ');
+            m.set(w-1, h, ' ');
         }
-        if (n_iter % 5 == 0) {
+        if (n_iter % 4 == 0) {
             char c = rand() % 255;
             m.set(w, h, c);
         }
