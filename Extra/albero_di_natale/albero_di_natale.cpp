@@ -17,7 +17,7 @@ int main() {
     std::cout << "^\n";
     
     /* Chioma.
-    // numero di asterischi nell'ultimo livello 2*ALTEZZA_CHIOMA + 1,
+    // numero di asterischi nell'ultimo livello 2*ALTEZZA_CHIOMA - 1,
     // infatti ad ogni livello ci sono 2*n - 1 asterischi, dove n è il livello.
     //      *       <- livello n = 1 ==> 2*n - 1 = 1 asterischi
            ***      <- livello n = 2 ==> 2*n - 1 = 3 asterischi
